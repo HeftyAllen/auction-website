@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Titan Auctions Theme - Dark mode by default */
+:root {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #CC0000;
+  --primary-foreground: #ffffff;
+  --secondary: #F5A623;
+  --secondary-foreground: #0a0a0a;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1a1;
+  --accent: #F5A623;
+  --accent-foreground: #0a0a0a;
+  --destructive: #CC0000;
+  --destructive-foreground: #ffffff;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #CC0000;
+  --chart-1: #CC0000;
+  --chart-2: #F5A623;
+  --chart-3: #22c55e;
+  --chart-4: #3b82f6;
+  --chart-5: #f97316;
+  --radius: 0.5rem;
+  --sidebar: #111111;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #CC0000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #262626;
+  --sidebar-ring: #CC0000;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #CC0000;
+  --primary-foreground: #ffffff;
+  --secondary: #F5A623;
+  --secondary-foreground: #0a0a0a;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1a1;
+  --accent: #F5A623;
+  --accent-foreground: #0a0a0a;
+  --destructive: #CC0000;
+  --destructive-foreground: #ffffff;
+  --border: #262626;
+  --input: #1a1a1a;
+  --ring: #CC0000;
+  --chart-1: #CC0000;
+  --chart-2: #F5A623;
+  --chart-3: #22c55e;
+  --chart-4: #3b82f6;
+  --chart-5: #f97316;
+  --sidebar: #111111;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #CC0000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #262626;
+  --sidebar-ring: #CC0000;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Titan Auctions Custom Styles */
+@layer components {
+  .titan-brand {
+    @apply relative inline-block;
+  }
+  
+  .titan-brand::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-0.5 bg-primary;
+    box-shadow: 0 0 10px #CC0000, 0 0 20px #CC0000;
+  }
+  
+  .titan-glow-red {
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .titan-glow-red:hover {
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.4);
+  }
+  
+  .live-pulse {
+    animation: pulse-live 2s infinite;
+  }
+  
+  @keyframes pulse-live {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .ticker-scroll {
+    animation: ticker 30s linear infinite;
+  }
+  
+  @keyframes ticker {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ============================= */
+/* 🔥 RED / AMBER PREMIUM SCROLLBAR */
+/* ============================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== WebKit ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 🔥 Animated gradient thumb */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #7f1d1d,  /* red-900 */
+    #b91c1c,  /* red-700 */
+    #f59e0b   /* amber-500 accent */
+  );
+  border-radius: 999px;
+  transition: all 0.3s ease;
+
+  /* subtle glow */
+  box-shadow:
+    0 0 6px rgba(239, 68, 68, 0.4),
+    0 0 10px rgba(245, 158, 11, 0.2);
+
+  background-size: 100% 200%;
+  animation: scrollbarFlow 6s linear infinite;
+}
+
+/* Hover = brighter + faster */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #dc2626, /* red-600 */
+    #ef4444, /* red-500 */
+    #fbbf24  /* amber-400 */
+  );
+  box-shadow:
+    0 0 10px rgba(239, 68, 68, 0.6),
+    0 0 18px rgba(245, 158, 11, 0.4);
+
+  animation-duration: 2.5s;
+}
+
+/* Active drag */
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(
+    180deg,
+    #ef4444,
+    #f87171,
+    #fcd34d
+  );
+}
+
+/* 🔥 Gradient animation */
+@keyframes scrollbarFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+/* ===== Fade when idle (premium feel) ===== */
+body:not(:hover)::-webkit-scrollbar-thumb {
+  opacity: 0.25;
+}
+
+/* ===== Firefox ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ef4444 transparent;
+}
